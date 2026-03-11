@@ -1,0 +1,63 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Chat Requests Total",
+      "targets": [{"expr": "bpjs_chat_requests_total", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0}
+    },
+    {
+      "type": "timeseries",
+      "title": "Chat Requests / min",
+      "targets": [{"expr": "rate(bpjs_chat_requests_total[1m]) * 60", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0}
+    },
+    {
+      "type": "timeseries",
+      "title": "Appointments Created",
+      "targets": [{"expr": "bpjs_appointments_created_total", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 8, "x": 0, "y": 8}
+    },
+    {
+      "type": "timeseries",
+      "title": "Appointments Rescheduled",
+      "targets": [{"expr": "bpjs_appointments_rescheduled_total", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 8, "x": 8, "y": 8}
+    },
+    {
+      "type": "timeseries",
+      "title": "Appointments Cancelled",
+      "targets": [{"expr": "bpjs_appointments_cancelled_total", "refId": "A"}],
+      "gridPos": {"h": 8, "w": 8, "x": 16, "y": 8}
+    },
+    {
+      "type": "stat",
+      "title": "Success Booking Rate (%)",
+      "targets": [
+        {
+          "expr": "100 * bpjs_appointments_created_total / clamp_min((bpjs_appointments_created_total + bpjs_appointments_cancelled_total), 1)",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {"h": 7, "w": 12, "x": 0, "y": 16}
+    },
+    {
+      "type": "stat",
+      "title": "Cancel Ratio (%)",
+      "targets": [
+        {
+          "expr": "100 * bpjs_appointments_cancelled_total / clamp_min((bpjs_appointments_created_total + bpjs_appointments_cancelled_total), 1)",
+          "refId": "A"
+        }
+      ],
+      "gridPos": {"h": 7, "w": 12, "x": 12, "y": 16}
+    }
+  ],
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": ["bpjs", "chatbot"],
+  "title": "BPJS Chatbot Overview",
+  "version": 2
+}

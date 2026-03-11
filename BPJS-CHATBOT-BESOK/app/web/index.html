@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xavier BPJS Assistant</title>
+  <link rel="stylesheet" href="/web/styles.css" />
+</head>
+<body data-theme="dark">
+  <div class="bg"></div>
+  <main class="app">
+    <header class="topbar card">
+      <div class="avatar-wrap" id="avatarWrap">
+        <img src="/web/avatar.svg" class="avatar" alt="Xavier avatar" />
+        <div class="mouth" id="mouth"></div>
+        <span class="status-dot"></span>
+      </div>
+      <div>
+        <h1>Xavier BPJS Assistant</h1>
+        <p>RAG + Qwen Local • Aman, ramah, siap bantu</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a href="/dashboard" class="btn ghost" style="text-decoration:none;display:inline-block;">📊 Dashboard</a>
+        <button id="themeBtn" class="btn ghost">🌙 Dark</button>
+      </div>
+    </header>
+
+    <section id="chat" class="chat card"></section>
+
+    <section class="panel card">
+      <h3>🗓️ Quick Appointment</h3>
+      <div class="grid">
+        <input id="pName" placeholder="Nama pasien" />
+        <input id="dName" placeholder="Dokter (contoh: dr. Andi)" />
+        <input id="fName" placeholder="Faskes/Klinik" />
+        <input id="aDate" type="date" />
+        <input id="aTime" type="time" />
+        <input id="aNotes" placeholder="Catatan (opsional)" />
+      </div>
+      <div class="actions-row">
+        <button id="bookBtn" class="btn">Booking Sekarang</button>
+        <button id="loadApptBtn" class="btn ghost">Refresh Booking</button>
+      </div>
+      <div id="apptList" class="appt-list"></div>
+    </section>
+
+    <div class="controls">
+      <button id="sttBtn" class="btn ghost">🎙️ STT</button>
+      <button id="ttsBtn" class="btn ghost">🔊 TTS ON</button>
+      <button id="clearBtn" class="btn ghost">🧹 Clear Chat</button>
+    </div>
+
+    <form id="chatForm" class="composer">
+      <input id="msg" placeholder="Tanya seputar BPJS atau ketik: mau bikin appointment" />
+      <button class="btn">Kirim</button>
+    </form>
+  </main>
+
+  <script src="/web/app.js"></script>
+</body>
+</html>
